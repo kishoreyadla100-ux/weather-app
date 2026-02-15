@@ -1,26 +1,142 @@
-@import "tailwindcss";
+/* src/app/globals.css */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0f172a;
+  /* Soft ambient glow in the background */
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(56, 189, 248, 0.1) 0, transparent 40%),
+    radial-gradient(at 90% 80%, rgba(139, 92, 246, 0.1) 0, transparent 40%);
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px; /* Large gap to keep boxes separate */
+  width: 95%;
+  max-width: 420px;
+  perspective: 1000px; /* Adds 3D depth */
+}
+
+/* 1. The "Panel" Style for Search */
+.search-box {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 40px; /* Very rounded edges */
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: entrance 0.8s ease-out;
+}
+
+input {
+  width: 100%;
+  padding: 18px 25px;
+  border-radius: 50px; /* Pill shape */
+  border: 2px solid transparent;
+  background: #0f172a; /* Sunken look */
+  color: #ffffff;
+  font-size: 1.1rem;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2), inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+button {
+  padding: 16px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+}
+
+/* 2. The "Glowing" Style for Results */
+.result {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(56, 189, 248, 0.2);
+  padding: 40px;
+  border-radius: 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Add a subtle glow behind the result box */
+.result::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.temp {
+  font-size: 6rem;
+  font-weight: 200; /* Thin, elegant font for temp */
+  color: #ffffff;
+  margin: 10px 0;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.5));
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 3px;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* Animations */
+@keyframes entrance {
+  from { opacity: 0; transform: rotateX(-20deg) translateY(30px); }
+  to { opacity: 1; transform: rotateX(0) translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(1deg); }
+  66% { transform: translateY(5px) rotate(-1deg); }
 }
